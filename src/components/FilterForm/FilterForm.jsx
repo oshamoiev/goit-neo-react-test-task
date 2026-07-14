@@ -47,8 +47,8 @@ const FilterForm = () => {
             <input
               type="radio"
               name="form"
-              value="panel-van"
-              checked={form === 'panel-van'}
+              value="panelTruck"
+              checked={form === 'panelTruck'}
               onChange={(e) => dispatch(setFilter({ key: 'form', value: e.target.value }))}
             />{' '}
             Panel Van
@@ -57,8 +57,8 @@ const FilterForm = () => {
             <input
               type="radio"
               name="form"
-              value="integrated"
-              checked={form === 'integrated'}
+              value="fullyIntegrated"
+              checked={form === 'fullyIntegrated'}
               onChange={(e) => dispatch(setFilter({ key: 'form', value: e.target.value }))}
             />{' '}
             Integrated
@@ -67,8 +67,8 @@ const FilterForm = () => {
             <input
               type="radio"
               name="form"
-              value="semi-integrated"
-              checked={form === 'semi-integrated'}
+              value="semiIntegrated"
+              checked={form === 'semiIntegrated'}
               onChange={(e) => dispatch(setFilter({ key: 'form', value: e.target.value }))}
             />{' '}
             Semi Integrated
