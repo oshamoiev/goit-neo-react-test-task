@@ -1,10 +1,10 @@
 import { useSelector } from 'react-redux';
 
-import { selectSearchedCampers } from '../../store/camperSlice';
+import { selectSearchedPaginatedCampers } from '../../store/camperSlice';
 import ProductListItem from './ProductListItem/ProductListItem.jsx';
 
 const ProductList = () => {
-  const campers = useSelector(selectSearchedCampers);
+  const campers = useSelector(selectSearchedPaginatedCampers);
 
   return (
     <div>
