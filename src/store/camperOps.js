@@ -2,9 +2,10 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { fetchCampers } from '../services/camperApi';
 
-const getCampers = createAsyncThunk('campers/getCampers', async (_, thunkAPI) => {
+const getCampers = createAsyncThunk('campers/getCampers', async (filters = {}, thunkAPI) => {
   try {
-    return await fetchCampers();
+    const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== ''));
+    return await fetchCampers(params);
   } catch (error) {
     return thunkAPI.rejectWithValue(error.message);
   }

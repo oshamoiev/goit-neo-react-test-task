@@ -1,17 +1,13 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-import {
-  clearFilters,
-  selectFilters,
-  selectLocation,
-  setFilter,
-  setLocation,
-} from '../../store/searchSlice.js';
+import { getCampers } from '../../store/camperOps.js';
+import { clearFilters, selectFilters, selectLocation, setFilter, setLocation } from '../../store/searchSlice.js';
 
 const FilterForm = () => {
   const dispatch = useDispatch();
   const location = useSelector(selectLocation);
-  const { form, engine, transmission } = useSelector(selectFilters);
+  const filters = useSelector(selectFilters);
+  const { form, engine, transmission } = filters;
 
   return (
     <div>
@@ -144,8 +140,8 @@ const FilterForm = () => {
         </fieldset>
       </div>
 
-      <button type="button">Search</button>
-      <button type="button" onClick={() => dispatch(clearFilters())}>
+      <button type="button" onClick={() => dispatch(getCampers(filters))}>Search</button>
+      <button type="button" onClick={() => { dispatch(clearFilters()); dispatch(getCampers()); }}>
         ✕ Clear filters
       </button>
     </div>

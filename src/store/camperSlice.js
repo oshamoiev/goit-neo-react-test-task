@@ -1,3 +1,4 @@
+import { createSelector } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
 import { getCampers } from './camperOps.js';
@@ -18,4 +19,13 @@ const camperSlice = createSlice({
 const reducer = camperSlice.reducer;
 export default reducer;
 
-export const selectCampers = (state) => state.camper.items;
+const selectCampers = (state) => state.camper.items;
+const selectLocation = (state) => state.search.location;
+
+export const selectSearchedCampers = createSelector([selectCampers, selectLocation], (items, location) => {
+  const locationQuery = location.toLowerCase().trim();
+
+  if (!locationQuery) return items;
+
+  return items.filter((camper) => camper.location.toLowerCase().includes(locationQuery));
+});
