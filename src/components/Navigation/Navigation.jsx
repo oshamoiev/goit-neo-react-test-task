@@ -18,7 +18,7 @@ const Navigation = () => {
             </li>
             <li>
               <NavLink to="/catalog" className={buildLinkClass}>
-                Movies
+                Catalog
               </NavLink>
             </li>
           </ul>
