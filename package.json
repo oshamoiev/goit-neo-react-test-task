@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
+    "axios": "^1.18.1",
     "modern-normalize": "^3.0.1",
     "prettier": "^3.9.5",
     "react": "^19.2.7",
