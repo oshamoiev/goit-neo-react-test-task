@@ -117,19 +117,12 @@ const ProductDetailsPage = () => {
           <div className={css.headerCard}>
             <div className={css.titleSection}>
               <h1 className={css.camperName}>{name}</h1>
-              <div className={css.metaRow}>
-                <span className={css.metaItem}>
-                  <IoMdStar className={css.starIcon} />
-                  <span className={css.reviewsUnderline}>
-                    {rating}({reviewCount} Reviews)
-                  </span>
-                </span>
-                <span className={css.metaItem}>
-                  <IoLocationOutline className={css.locationIcon} />
-                  {location}
-                </span>
-              </div>
-              <p className={css.price}>€{price.toLocaleString()}</p>
+              <CamperMeta
+                rating={rating}
+                reviewCount={reviewCount}
+                location={location.split(',').reverse().join(', ')}
+              />
+              <p className={css.price}>€{price}</p>
             </div>
             <p className={css.description}>{description}</p>
           </div>

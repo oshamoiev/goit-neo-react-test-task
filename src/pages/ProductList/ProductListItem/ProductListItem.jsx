@@ -1,11 +1,10 @@
 import { GiCaravan } from 'react-icons/gi';
-import { IoMdStar } from 'react-icons/io';
-import { IoLocationOutline } from 'react-icons/io5';
 import { MdOutlineLocalGasStation } from 'react-icons/md';
 import { TbAutomaticGearbox } from 'react-icons/tb';
 
 import Badge from '../../../components/Badge/Badge.jsx';
 import Button from '../../../components/Button/Button.jsx';
+import CamperMeta from '../../../components/CamperMeta/CamperMeta.jsx';
 import css from './ProductListItem.module.css';
 
 const formLabels = {
@@ -43,16 +42,11 @@ const ProductListItem = ({ camper }) => {
               <h2 className={css.name}>{name}</h2>
               <span className={css.price}>€{price}</span>
             </div>
-            <div className={css.details}>
-              <span className={css.detailItem}>
-                <IoMdStar className={css.star} />
-                {rating}({reviewCount} Reviews)
-              </span>
-              <span className={css.detailItem}>
-                <IoLocationOutline className={css.icon} />
-                {location.split(',').reverse().join(', ')}
-              </span>
-            </div>
+            <CamperMeta
+              rating={rating}
+              reviewCount={reviewCount}
+              location={location.split(',').reverse().join(', ')}
+            />
           </div>
 
           <p className={css.description}>{description}</p>
