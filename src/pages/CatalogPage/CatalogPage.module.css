@@ -1,0 +1,24 @@
+.page {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 40px 64px;
+}
+
+.layout {
+  display: flex;
+  gap: 64px;
+  align-items: stretch;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.loadMore {
+  display: flex;
+  justify-content: center;
+}
