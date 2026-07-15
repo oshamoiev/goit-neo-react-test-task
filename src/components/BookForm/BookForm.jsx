@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IoCheckmarkCircleOutline } from 'react-icons/io5';
+import { IoAlertCircleOutline, IoCheckmarkCircleOutline } from 'react-icons/io5';
 
 import Button from '../Button/Button.jsx';
 import css from './BookForm.module.css';
@@ -58,25 +58,33 @@ const BookForm = () => {
         <>
           <div className={css.fields}>
             <div className={css.fieldWrap}>
-              <input
-                className={[css.input, errors.name ? css.inputError : ''].join(' ')}
-                type="text"
-                name="name"
-                value={fields.name}
-                onChange={handleChange}
-                placeholder="Name*"
-              />
+              <div className={css.inputWrap}>
+                {errors.name && <span className={css.floatingLabel}>Name*</span>}
+                <input
+                  className={[css.input, errors.name ? css.inputError : ''].join(' ')}
+                  type="text"
+                  name="name"
+                  value={fields.name}
+                  onChange={handleChange}
+                  placeholder="Name*"
+                />
+                {errors.name && <IoAlertCircleOutline className={css.alertIcon} />}
+              </div>
               {errors.name && <span className={css.errorMsg}>{errors.name}</span>}
             </div>
             <div className={css.fieldWrap}>
-              <input
-                className={[css.input, errors.email ? css.inputError : ''].join(' ')}
-                type="email"
-                name="email"
-                value={fields.email}
-                onChange={handleChange}
-                placeholder="Email*"
-              />
+              <div className={css.inputWrap}>
+                {errors.email && <span className={css.floatingLabel}>Email*</span>}
+                <input
+                  className={[css.input, errors.email ? css.inputError : ''].join(' ')}
+                  type="email"
+                  name="email"
+                  value={fields.email}
+                  onChange={handleChange}
+                  placeholder="Email*"
+                />
+                {errors.email && <IoAlertCircleOutline className={css.alertIcon} />}
+              </div>
               {errors.email && <span className={css.errorMsg}>{errors.email}</span>}
             </div>
           </div>
