@@ -6,10 +6,19 @@
     gap: 16px;
     padding: 60px 40px;
     text-align: center;
+    background-color: var(--color-inputs);
+    border-radius: var(--radius-card);
+    height: 100%;
 }
 
 .illustration {
     margin-bottom: 8px;
+}
+
+.image {
+    width: 483px;
+    height: 463px;
+    object-fit: contain;
 }
 
 .title {
