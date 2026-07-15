@@ -1,0 +1,56 @@
+.hero {
+    position: relative;
+    width: 100%;
+    height: 696px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    z-index: 0;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.h1 {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-inputs);
+}
+
+.subtitle {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    color: var(--color-inputs);
+}
