@@ -1,7 +1,7 @@
+import Hero from '../../components/Hero/Hero.jsx';
+
 const HomePage = () => {
-  return (
-    <h1>Home Page</h1>
-  );
+  return <Hero />;
 };
 
 export default HomePage;
