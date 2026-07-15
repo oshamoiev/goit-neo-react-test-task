@@ -17,6 +17,11 @@ const camperSlice = createSlice({
     showMore: (state) => {
       state.visibleCount += ITEMS_PER_PAGE;
     },
+    resetItems: (state) => {
+      state.items = [];
+      state.error = null;
+      state.visibleCount = ITEMS_PER_PAGE;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -37,7 +42,7 @@ const camperSlice = createSlice({
   },
 });
 
-export const { showMore } = camperSlice.actions;
+export const { showMore, resetItems } = camperSlice.actions;
 
 const reducer = camperSlice.reducer;
 export default reducer;
