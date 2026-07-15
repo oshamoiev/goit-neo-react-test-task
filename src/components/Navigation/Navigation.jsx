@@ -1,27 +1,24 @@
 import { NavLink } from 'react-router-dom';
 
+import logo from '../../assets/logo.svg';
 import css from './Navigation.module.css';
 
-const buildLinkClass = ({ isActive }) => css.link + ' ' + (isActive ? css.active : '');
+const buildLinkClass = ({ isActive }) => [css.link, isActive ? css.active : ''].join(' ');
 
 const Navigation = () => {
   return (
-    <header>
-      <div>
-        <NavLink to="/">CineVault</NavLink>
-        <nav>
-          <ul>
-            <li>
-              <NavLink to="/" className={buildLinkClass}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/catalog" className={buildLinkClass}>
-                Catalog
-              </NavLink>
-            </li>
-          </ul>
+    <header className={css.header}>
+      <div className={css.inner}>
+        <NavLink to="/" className={css.logo}>
+          <img src={logo} alt="TravelTrucks" className={css.logoImg} />
+        </NavLink>
+        <nav className={css.nav}>
+          <NavLink to="/" end className={buildLinkClass}>
+            Home
+          </NavLink>
+          <NavLink to="/catalog" className={buildLinkClass}>
+            Catalog
+          </NavLink>
         </nav>
       </div>
     </header>
