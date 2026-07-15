@@ -10,6 +10,8 @@ const camperSlice = createSlice({
   initialState: {
     items: [],
     visibleCount: ITEMS_PER_PAGE,
+    isLoading: false,
+    error: null,
   },
   reducers: {
     showMore: (state) => {
@@ -17,10 +19,20 @@ const camperSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(getCampers.fulfilled, (state, action) => {
-      state.items = action.payload;
-      state.visibleCount = ITEMS_PER_PAGE;
-    });
+    builder
+      .addCase(getCampers.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(getCampers.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.items = action.payload;
+        state.visibleCount = ITEMS_PER_PAGE;
+      })
+      .addCase(getCampers.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload;
+      });
   },
 });
 
@@ -29,6 +41,8 @@ export const { showMore } = camperSlice.actions;
 const reducer = camperSlice.reducer;
 export default reducer;
 
+export const selectIsLoading = (state) => state.camper.isLoading;
+export const selectError = (state) => state.camper.error;
 const selectItems = (state) => state.camper.items;
 const selectLocation = (state) => state.search.location;
 const selectVisibleCount = (state) => state.camper.visibleCount;
