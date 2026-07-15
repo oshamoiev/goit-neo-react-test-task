@@ -32,6 +32,7 @@ const camperSlice = createSlice({
       .addCase(getCampers.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
+        state.items = [];
       });
   },
 });
@@ -43,6 +44,7 @@ export default reducer;
 
 export const selectIsLoading = (state) => state.camper.isLoading;
 export const selectError = (state) => state.camper.error;
+export const selectNotFound = (state) => state.camper.error === 'notFound';
 const selectItems = (state) => state.camper.items;
 const selectLocation = (state) => state.search.location;
 const selectVisibleCount = (state) => state.camper.visibleCount;

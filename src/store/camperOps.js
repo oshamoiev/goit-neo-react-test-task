@@ -7,7 +7,8 @@ const getCampers = createAsyncThunk('campers/getCampers', async (filters = {}, t
     const params = Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== ''));
     return await fetchCampers(params);
   } catch (error) {
-    return thunkAPI.rejectWithValue(error.message);
+    const status = error.response?.status;
+    return thunkAPI.rejectWithValue(status === 404 ? 'notFound' : error.message);
   }
 });
 
