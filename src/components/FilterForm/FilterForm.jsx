@@ -9,6 +9,7 @@ import {
   setFilter,
   setLocation,
 } from '../../store/searchSlice.js';
+import Button from '../Button/Button.jsx';
 import css from './FilterForm.module.css';
 
 const FORM_OPTIONS = [
@@ -113,13 +114,12 @@ const FilterForm = () => {
       </div>
 
       <div className={css.buttons}>
-        <button className={css.btnSearch} type="button" onClick={handleSearch}>
+        <Button type="button" onClick={handleSearch}>
           Search
-        </button>
-        <button className={css.btnClear} type="button" onClick={handleClear}>
-          <IoCloseOutline size={24} />
+        </Button>
+        <Button type="button" variant="secondary" icon={IoCloseOutline} onClick={handleClear}>
           Clear filters
-        </button>
+        </Button>
       </div>
     </aside>
   );

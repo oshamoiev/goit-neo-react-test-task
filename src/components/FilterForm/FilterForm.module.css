@@ -140,48 +140,8 @@
     color: var(--color-main);
 }
 
-/* Buttons */
 .buttons {
     display: flex;
     flex-direction: column;
     gap: 16px;
-}
-
-.btnSearch {
-    width: 100%;
-    padding: 16px 60px;
-    background-color: var(--color-green);
-    color: var(--color-white);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 24px;
-    letter-spacing: -0.08px;
-    border-radius: var(--radius-button);
-    transition: background-color 0.2s;
-}
-
-.btnSearch:hover {
-    background-color: #6a8278;
-}
-
-.btnClear {
-    width: 100%;
-    padding: 16px 32px;
-    background-color: var(--color-white);
-    color: var(--color-main);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 24px;
-    letter-spacing: -0.08px;
-    border-radius: var(--radius-button);
-    border: 1px solid var(--color-gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    transition: border-color 0.2s;
-}
-
-.btnClear:hover {
-    border-color: var(--color-main);
 }
