@@ -53,7 +53,7 @@ const ProductListItem = ({ camper }) => {
             {form && <Badge icon="icon-form" label={formLabels[form] ?? form} />}
           </div>
 
-          <Button as="link" to={`/catalog/${id}`} width="173px">
+          <Button as="link" to={`/catalog/${id}`} width="173px" target="_blank" rel="noopener noreferrer">
             Show more
           </Button>
         </div>
