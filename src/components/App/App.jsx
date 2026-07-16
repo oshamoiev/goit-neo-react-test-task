@@ -13,7 +13,7 @@ const ProductDetailsPage = lazy(
 const App = () => {
   return (
     <div>
-      <Suspense fallback={<div>Loading page...</div>}>
+      <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />
