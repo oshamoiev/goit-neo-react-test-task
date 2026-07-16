@@ -1,7 +1,3 @@
-import { GiCaravan } from 'react-icons/gi';
-import { MdOutlineLocalGasStation } from 'react-icons/md';
-import { TbAutomaticGearbox } from 'react-icons/tb';
-
 import Badge from '../../../components/Badge/Badge.jsx';
 import Button from '../../../components/Button/Button.jsx';
 import CamperMeta from '../../../components/CamperMeta/CamperMeta.jsx';
@@ -52,14 +48,9 @@ const ProductListItem = ({ camper }) => {
           <p className={css.description}>{description}</p>
 
           <div className={css.badges}>
-            <Badge icon={MdOutlineLocalGasStation} label={engine} />
-            <Badge icon={TbAutomaticGearbox} label={transmission} />
-            {form && (
-              <Badge
-                icon={GiCaravan}
-                label={formLabels[form] ?? form}
-              />
-            )}
+            <Badge icon="icon-engine" label={engine} />
+            <Badge icon="icon-transmission" label={transmission} />
+            {form && <Badge icon="icon-form" label={formLabels[form] ?? form} />}
           </div>
 
           <Button as="link" to={`/catalog/${id}`} width="173px">

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { IoAlertCircleOutline, IoCheckmarkCircleOutline } from 'react-icons/io5';
+import { IoCheckmarkCircleOutline } from 'react-icons/io5';
 
 import Button from '../Button/Button.jsx';
+import Icon from '../Icon/Icon.jsx';
 import css from './BookForm.module.css';
 
 const validate = ({ name, email }) => {
@@ -68,7 +69,7 @@ const BookForm = () => {
                   onChange={handleChange}
                   placeholder="Name*"
                 />
-                {errors.name && <IoAlertCircleOutline className={css.alertIcon} />}
+                {errors.name && <Icon id="icon-exclamation" size={20} className={css.alertIcon} />}
               </div>
               {errors.name && <span className={css.errorMsg}>{errors.name}</span>}
             </div>
@@ -83,7 +84,7 @@ const BookForm = () => {
                   onChange={handleChange}
                   placeholder="Email*"
                 />
-                {errors.email && <IoAlertCircleOutline className={css.alertIcon} />}
+                {errors.email && <Icon id="icon-exclamation" size={20} className={css.alertIcon} />}
               </div>
               {errors.email && <span className={css.errorMsg}>{errors.email}</span>}
             </div>

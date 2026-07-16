@@ -1,16 +1,11 @@
-import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
-
+import Icon from '../Icon/Icon.jsx';
 import css from './Reviews.module.css';
 
 const StarRating = ({ rating }) => (
   <div className={css.stars}>
-    {[1, 2, 3, 4, 5].map((n) =>
-      n <= rating ? (
-        <IoMdStar key={n} className={css.starFilled} />
-      ) : (
-        <IoMdStarOutline key={n} className={css.starEmpty} />
-      ),
-    )}
+    {[1, 2, 3, 4, 5].map((n) => (
+      <Icon key={n} id="icon-star" className={n <= rating ? css.starFilled : css.starEmpty} />
+    ))}
   </div>
 );
 

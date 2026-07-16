@@ -54,12 +54,10 @@
 
 .starFilled {
   color: var(--color-rating);
-  font-size: 16px;
 }
 
 .starEmpty {
   color: var(--color-gray-light);
-  font-size: 16px;
 }
 
 .comment {

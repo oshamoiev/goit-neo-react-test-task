@@ -1,8 +1,9 @@
+import Icon from '../Icon/Icon.jsx';
 import css from './Badge.module.css';
 
-const Badge = ({ icon: Icon, label }) => (
+const Badge = ({ icon, label }) => (
   <span className={css.badge}>
-    {Icon && <Icon className={css.badgeIcon} />}
+    {icon && <Icon id={icon} size={20} />}
     {label}
   </span>
 );
