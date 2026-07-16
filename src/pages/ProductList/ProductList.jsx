@@ -21,7 +21,7 @@ const ProductList = () => {
   const notFound = useSelector(selectNotFound);
   const hasMore = useSelector(selectHasMore);
 
-  if (notFound && !isLoading) {
+  if (!isLoading && (notFound || campers.length === 0)) {
     return <NoCampers />;
   }
 
