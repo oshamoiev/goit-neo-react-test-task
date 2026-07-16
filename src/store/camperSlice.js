@@ -46,8 +46,7 @@ export default reducer;
 export const selectIsLoading = (state) => state.camper.isLoading;
 export const selectError = (state) => state.camper.error;
 export const selectNotFound = (state) => state.camper.error === 'notFound';
-export const selectPage = (state) => state.camper.page;
-export const selectTotal = (state) => state.camper.total;
+const selectTotal = (state) => state.camper.total;
 
 const selectItems = (state) => state.camper.items;
 const selectLocation = (state) => state.search.location;
