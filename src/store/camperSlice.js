@@ -1,27 +1,20 @@
-import { createSelector } from '@reduxjs/toolkit';
-import { createSlice } from '@reduxjs/toolkit';
+import { createSelector, createSlice } from '@reduxjs/toolkit';
 
 import { getCampers } from './camperOps.js';
 
-const ITEMS_PER_PAGE = 4;
+const initialState = {
+  items: [],
+  page: 1,
+  total: 0,
+  isLoading: false,
+  error: null,
+};
 
 const camperSlice = createSlice({
   name: 'camper',
-  initialState: {
-    items: [],
-    visibleCount: ITEMS_PER_PAGE,
-    isLoading: false,
-    error: null,
-  },
+  initialState,
   reducers: {
-    showMore: (state) => {
-      state.visibleCount += ITEMS_PER_PAGE;
-    },
-    resetItems: (state) => {
-      state.items = [];
-      state.error = null;
-      state.visibleCount = ITEMS_PER_PAGE;
-    },
+    resetItems: () => initialState,
   },
   extraReducers: (builder) => {
     builder
@@ -31,18 +24,21 @@ const camperSlice = createSlice({
       })
       .addCase(getCampers.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.items = action.payload;
-        state.visibleCount = ITEMS_PER_PAGE;
+        const { items, total, page } = action.payload;
+        state.items = page === 1 ? items : [...state.items, ...items];
+        state.total = total;
+        state.page = page;
       })
       .addCase(getCampers.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
         state.items = [];
+        state.total = 0;
       });
   },
 });
 
-export const { showMore, resetItems } = camperSlice.actions;
+export const { resetItems } = camperSlice.actions;
 
 const reducer = camperSlice.reducer;
 export default reducer;
@@ -50,24 +46,22 @@ export default reducer;
 export const selectIsLoading = (state) => state.camper.isLoading;
 export const selectError = (state) => state.camper.error;
 export const selectNotFound = (state) => state.camper.error === 'notFound';
+export const selectPage = (state) => state.camper.page;
+export const selectTotal = (state) => state.camper.total;
+
 const selectItems = (state) => state.camper.items;
 const selectLocation = (state) => state.search.location;
-const selectVisibleCount = (state) => state.camper.visibleCount;
 
-const selectSearchedCampers = createSelector([selectItems, selectLocation], (items, location) => {
-  const locationQuery = location.toLowerCase().trim();
-
-  if (!locationQuery) return items;
-
-  return items.filter((camper) => camper.location.toLowerCase().includes(locationQuery));
-});
-
-export const selectSearchedPaginatedCampers = createSelector(
-  [selectSearchedCampers, selectVisibleCount],
-  (filtered, visibleCount) => filtered.slice(0, visibleCount),
+export const selectSearchedCampers = createSelector(
+  [selectItems, selectLocation],
+  (items, location) => {
+    const locationQuery = location.toLowerCase().trim();
+    if (!locationQuery) return items;
+    return items.filter((c) => c.location.toLowerCase().includes(locationQuery));
+  },
 );
 
 export const selectHasMore = createSelector(
-  [selectSearchedCampers, selectVisibleCount],
-  (filtered, visibleCount) => visibleCount < filtered.length,
+  [selectItems, selectTotal],
+  (items, total) => items.length < total,
 );

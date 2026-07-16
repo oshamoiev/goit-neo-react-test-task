@@ -3,19 +3,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import Button from '../../components/Button/Button.jsx';
 import Loader from '../../components/Loader/Loader.jsx';
 import NoCampers from '../../components/NoCampers/NoCampers.jsx';
+import { loadMore } from '../../store/camperOps.js';
 import {
   selectHasMore,
   selectIsLoading,
   selectNotFound,
-  selectSearchedPaginatedCampers,
-  showMore,
+  selectSearchedCampers,
 } from '../../store/camperSlice';
 import css from './ProductList.module.css';
 import ProductListItem from './ProductListItem/ProductListItem.jsx';
 
 const ProductList = () => {
   const dispatch = useDispatch();
-  const campers = useSelector(selectSearchedPaginatedCampers);
+  const campers = useSelector(selectSearchedCampers);
+
   const isLoading = useSelector(selectIsLoading);
   const notFound = useSelector(selectNotFound);
   const hasMore = useSelector(selectHasMore);
@@ -34,12 +35,7 @@ const ProductList = () => {
       </ul>
       {hasMore && (
         <div className={css.loadMore}>
-          <Button
-            type="button"
-            variant="secondary"
-            width="145px"
-            onClick={() => dispatch(showMore())}
-          >
+          <Button type="button" variant="secondary" width="145px" onClick={() => dispatch(loadMore())}>
             Load more
           </Button>
         </div>

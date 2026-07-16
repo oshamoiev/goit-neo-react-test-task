@@ -1,8 +1,7 @@
 import { useDispatch } from 'react-redux';
 
 import notFoundImage from '../../assets/not_found_image.jpg';
-import { getCampers } from '../../store/camperOps';
-import { clearFilters } from '../../store/searchSlice';
+import { resetAndFetch } from '../../store/camperOps';
 import Button from '../Button/Button';
 import css from './NoCampers.module.css';
 
@@ -10,8 +9,7 @@ const NoCampers = () => {
   const dispatch = useDispatch();
 
   const handleClearFilters = () => {
-    dispatch(clearFilters());
-    dispatch(getCampers({}));
+    dispatch(resetAndFetch());
   };
 
   return (

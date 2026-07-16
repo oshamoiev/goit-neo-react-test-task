@@ -1,14 +1,8 @@
 import { IoCloseOutline, IoMapOutline } from 'react-icons/io5';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { getCampers } from '../../store/camperOps.js';
-import {
-  clearFilters,
-  selectFilters,
-  selectLocation,
-  setFilter,
-  setLocation,
-} from '../../store/searchSlice.js';
+import { getCampers, resetAndFetch } from '../../store/camperOps.js';
+import { selectFilters, selectLocation, setFilter, setLocation } from '../../store/searchSlice.js';
 import Button from '../Button/Button.jsx';
 import css from './FilterForm.module.css';
 
@@ -56,11 +50,12 @@ const FilterForm = () => {
   const filters = useSelector(selectFilters);
   const { form, engine, transmission } = filters;
 
-  const handleSearch = () => dispatch(getCampers(filters));
+  const handleSearch = () => {
+    dispatch(getCampers({ filters }));
+  };
 
   const handleClear = () => {
-    dispatch(clearFilters());
-    dispatch(getCampers());
+    dispatch(resetAndFetch());
   };
 
   return (
